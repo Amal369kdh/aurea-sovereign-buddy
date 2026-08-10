@@ -1062,7 +1062,6 @@ export type Database = {
           expires_at: string
           id: string
           student_email: string
-          token: string | null
           token_hash: string
           user_id: string
           verified: boolean
@@ -1072,7 +1071,6 @@ export type Database = {
           expires_at?: string
           id?: string
           student_email: string
-          token?: string | null
           token_hash: string
           user_id: string
           verified?: boolean
@@ -1082,7 +1080,6 @@ export type Database = {
           expires_at?: string
           id?: string
           student_email?: string
-          token?: string | null
           token_hash?: string
           user_id?: string
           verified?: boolean
@@ -1284,6 +1281,7 @@ export type Database = {
         Returns: boolean
       }
       delete_my_dating_profile: { Args: never; Returns: boolean }
+      email_queue_dispatch: { Args: never; Returns: undefined }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
