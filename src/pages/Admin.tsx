@@ -971,34 +971,15 @@ const Admin = () => {
       setSavingCity(true);
       const key = `city_active_${name}`;
       const label = name.charAt(0).toUpperCase() + name.slice(1);
-
-      // La ville existe peut-être déjà (désactivée) → on la réactive au lieu d'échouer
-      const existing = cityFlags.find((f) => f.key === key);
-
-      const { error } = await supabase
-        .from("feature_flags")
-        .upsert(
-          {
-            key,
-            label,
-            enabled: true,
-            description: `Ville active : ${label} — débloque Dashboard et Dossier complets`,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: "key" }
-        );
+      const { error } = await supabase.from("feature_flags").insert({
+        key,
+        label,
+        enabled: true,
+        description: `Ville active : ${label} — débloque Dashboard et Dossier complets`,
+      });
       setSavingCity(false);
-      if (error) {
-        toast({ title: "Erreur", description: error.message, variant: "destructive" });
-      } else {
-        toast({
-          title: existing
-            ? `${label} était déjà configurée — réactivée ✅`
-            : `${label} ajoutée et activée ✅`,
-        });
-        setNewCityName("");
-        fetchAll();
-      }
+      if (error) toast({ title: "Erreur", description: error.message, variant: "destructive" });
+      else { toast({ title: `${label} ajoutée et activée ✅` }); setNewCityName(""); fetchAll(); }
     };
 
     return (
