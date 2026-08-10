@@ -36,7 +36,8 @@ Deno.serve(async (req) => {
 
     if (!updateRes.ok) {
       const err = await updateRes.text();
-      return new Response(JSON.stringify({ error: "Auth update failed: " + err }), {
+      console.error("[setup-admin] auth update failed:", err);
+      return new Response(JSON.stringify({ error: "Une erreur est survenue." }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -67,7 +68,8 @@ Deno.serve(async (req) => {
 
     if (!upsertRes.ok) {
       const err = await upsertRes.text();
-      return new Response(JSON.stringify({ error: "Profile upsert failed: " + err }), {
+      console.error("[setup-admin] profile upsert failed:", err);
+      return new Response(JSON.stringify({ error: "Une erreur est survenue." }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
