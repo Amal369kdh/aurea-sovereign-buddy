@@ -123,7 +123,7 @@ const Presse = () => {
           </div>
           <p className="mt-2 text-[11px] text-muted-foreground/70">
             Données agrégées, mises à jour en direct depuis la plateforme. Aucune donnée personnelle n'est exposée.
-            {stats ? ` ${stats.documented_cities} villes documentées (guides et ressources locales).` : ""}
+            {stats ? ` ${stats.dossier_started} étudiants ont déjà démarré leur dossier administratif.` : ""}
           </p>
         </section>
 
