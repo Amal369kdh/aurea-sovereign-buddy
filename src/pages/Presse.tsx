@@ -10,6 +10,8 @@ type PublicStats = {
   verified: number;
   active_cities: number;
   dossier_completion: number;
+  dossier_started: number;
+  dossier_completion_started: number;
   documented_cities: number;
 };
 
@@ -30,11 +32,15 @@ const Presse = () => {
     { icon: Users, label: "Étudiants inscrits", value: stats ? `${stats.members}` : "—" },
     { icon: MapPin, label: "Villes actives", value: stats ? `${stats.active_cities}` : "—" },
     {
-      icon: TrendingUp,
-      label: "Complétion moyenne du Dossier",
-      value: stats ? `${stats.dossier_completion}%` : "—",
+      icon: ShieldCheck,
+      label: "Villes documentées (guides & ressources)",
+      value: stats ? `${stats.documented_cities}` : "—",
     },
-    { icon: ShieldCheck, label: "Comptes vérifiés (email étudiant)", value: stats ? `${stats.verified}` : "—" },
+    {
+      icon: TrendingUp,
+      label: "Complétion moyenne du Dossier (dossiers démarrés)",
+      value: stats ? `${stats.dossier_completion_started}%` : "—",
+    },
   ];
 
   const audiences = [
