@@ -16,3 +16,4 @@ Aurea Student aide les étudiants à s'installer, gérer leurs démarches, trouv
 - [Hub Social](/hub-social): Fil d'annonces et entraide entre étudiants vérifiés (accès connecté).
 - [Mon Dossier](/mon-dossier): Suivi personnel des démarches administratives (accès connecté).
 - [Partenaires](/partners): Offres partenaires sélectionnées pour les étudiants (accès connecté).
+- [Partenaires & Presse](/presse): Dossier de partenariat, chiffres clés et contact presse.
