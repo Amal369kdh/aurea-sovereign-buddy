@@ -1305,6 +1305,7 @@ export type Database = {
       }
       get_dating_daily_quota: { Args: never; Returns: Json }
       get_own_profile_status: { Args: { _user_id: string }; Returns: string }
+      get_public_stats: { Args: never; Returns: Json }
       has_dating_profile: { Args: { _user_id: string }; Returns: boolean }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       is_bypass_verification_active: { Args: never; Returns: boolean }
