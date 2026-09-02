@@ -22,6 +22,7 @@ import Legal from "./pages/Legal";
 import ResetPassword from "./pages/ResetPassword";
 import VerifyEmail from "./pages/VerifyEmail";
 import Apercu from "./pages/Apercu";
+import Presse from "./pages/Presse";
 import PWAInstallPrompt from "./components/PWAInstallPrompt";
 import { Loader2 } from "lucide-react";
 
@@ -305,6 +306,8 @@ const AppRouter = () => {
         <Route path="/admin" element={<ProtectedRoute><Admin /></ProtectedRoute>} />
         <Route path="/partners" element={<ProtectedRoute><Partners /></ProtectedRoute>} />
         <Route path="/legal" element={<Legal />} />
+        <Route path="/presse" element={<Presse />} />
+        <Route path="/partenaires" element={<Presse />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

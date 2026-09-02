@@ -646,6 +646,10 @@ const Auth = () => {
             <a href="/legal" className="hover:text-muted-foreground transition-colors">
               Mentions légales · CGU · Confidentialité
             </a>
+            <span className="mx-1.5">·</span>
+            <a href="/presse" className="hover:text-muted-foreground transition-colors">
+              Partenaires & Presse
+            </a>
           </p>
         </motion.div>
       </div>
